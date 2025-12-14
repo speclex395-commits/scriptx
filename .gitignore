@@ -1,0 +1,44 @@
+# --- Python cache and compiled files ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+*/venv/
+*/.venv/
+.venv312/
+
+# --- Build and packaging ---
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- IDE / editor files ---
+.vscode/
+.idea/
+
+# --- Logs and environment files ---
+*.log
+.env
+*.env.*
+
+# --- OS-specific ---
+.DS_Store
+Thumbs.db
+
+# --- Temporary / backup files ---
+*.bak
+*.tmp
+*.temp
+~$*
+
+# --- Optional: large binary files (if using Git LFS) ---
+*.pdf
+*.png
+*.jpg
+*.zip

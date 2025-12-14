@@ -1,0 +1,44 @@
+[
+  {
+    "is_front_page": false,
+    "qr_detected": false,
+    "text": {
+      "text": "1902 03 03",
+      "source": "trocr",
+      "candidates": {
+        "qwen": "",
+        "qwen_pre": "",
+        "trocr": "1902 03 03"
+      }
+    },
+    "page": 1
+  },
+  {
+    "is_front_page": false,
+    "qr_detected": false,
+    "text": {
+      "text": "Download as PDFPrintable version",
+      "source": "trocr",
+      "candidates": {
+        "qwen": "",
+        "qwen_pre": "",
+        "trocr": "Download as PDFPrintable version"
+      }
+    },
+    "page": 2
+  },
+  {
+    "is_front_page": false,
+    "qr_detected": false,
+    "text": {
+      "text": "0 0",
+      "source": "trocr",
+      "candidates": {
+        "qwen": "",
+        "qwen_pre": "",
+        "trocr": "0 0"
+      }
+    },
+    "page": 3
+  }
+]

@@ -1,0 +1,1553 @@
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\question_alignment.py
+----------------------------------------
+Function: align_questions_to_answers
+Parameters: 
+    questions: List[str],
+    answers: List[str],
+    threshold: float = 0.5
+
+
+Function: align_questions
+Parameters: 
+    student_blocks: List[str],
+    guide_questions: List[Dict[str, str]],
+    threshold: float = 0.7,
+    use_gpt_fallback: bool = False
+
+
+Function: batch_align_multiple_submissions
+Parameters: 
+    submissions: List[List[str]],
+    guide_questions: List[Dict[str, str]],
+    threshold: float = 0.7,
+    use_gpt_fallback: bool = False
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\reasoning_trace.py
+----------------------------------------
+Function: build_reasoning_trace
+Parameters: rubric, student_answer
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\refine_fields.py
+----------------------------------------
+Function: _init_openai_client
+Parameters: 
+
+Function: _strip_code_fence
+Parameters: text: Optional[str]
+
+Function: _safe_parse_json_or_eval
+Parameters: text: str
+
+Function: refine_fields
+Parameters: cleaned_fields: Dict[str, str]
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\scoring.py
+----------------------------------------
+Function: string_similarity
+Parameters: a: str, b: str
+
+Function: match_keywords
+Parameters: 
+    student_answer: str, rubric_keywords: List[Dict[str, Any]]
+
+
+Function: evaluate_question
+Parameters: 
+    student_answer: Optional[str],
+    expected_answers: List[str],
+    rubric_keywords: List[Dict[str, Any]],
+    max_marks: float = 1.0,
+    method: str = "semantic",
+    threshold: float = 0.75,
+
+
+Function: grade_submission_using_guide
+Parameters: 
+    student_answers: List[str], guide: List[Dict[str, Any]], method: str = "semantic"
+
+
+Function: generate_summary_feedback
+Parameters: per_question_results: List[Dict[str, Any]]
+
+Function: calculate_score
+Parameters: answer: str, keywords: List[str], max_score: float
+
+Function: grade_answer
+Parameters: answer: str, rubric: Dict[str, Any]
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\socratic_prompter.py
+----------------------------------------
+Function: generate_socratic_prompt
+Parameters: answer_text, explanation_text
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\text_matching.py
+----------------------------------------
+Function: load_class_list
+Parameters: csv_path: str,
+                    id_field_candidates: Optional[List[str]] = None,
+                    name_field_candidates: Optional[List[str]] = None
+
+Function: string_similarity
+Parameters: a: Optional[str], b: Optional[str]
+
+Function: embedding_similarity
+Parameters: a: Optional[str], b: Optional[str]
+
+Function: combined_similarity
+Parameters: a: Optional[str], b: Optional[str], method_prefer: str = "embed"
+
+Function: fuzzy_match_id
+Parameters: ocr_id: Optional[str], class_list: List[Dict[str, str]], threshold: float = 0.85
+
+Function: fuzzy_match_name
+Parameters: ocr_name: Optional[str], class_list: List[Dict[str, str]], threshold: float = 0.8
+
+Function: match_ocr_pair_to_class
+Parameters: ocr_id: Optional[str], ocr_name: Optional[str], class_list: List[Dict[str, str]],
+                            id_weight: float = 0.7, name_weight: float = 0.3,
+                            id_threshold: float = 0.80, name_threshold: float = 0.7
+                            
+
+Function: ingest_ocr_results
+Parameters: ocr_results: List[Dict[str, Any]],
+                       class_list: List[Dict[str, str]],
+                       id_weight: float = 0.7,
+                       name_weight: float = 0.3,
+                       min_match_score: float = 0.80
+                       
+
+Function: group_pages_by_student
+Parameters: assignment_rows: List[Tuple[int, str, float]]
+
+Function: split_pdf_to_student_pdfs
+Parameters: input_pdf_path: str,
+                              page_mapping: Optional[Dict[str, List[int]]],
+                              output_dir: str
+
+Function: rename_student_pdfs
+Parameters: per_student_results: List[Dict[str, Any]],
+                        mapping_student_names: Optional[Dict[str, str]],
+                        output_dir: str
+
+Function: sanitize_filename
+Parameters: name: Optional[str]
+
+Function: export_presence_table
+Parameters: presence_rows: List[Dict[str, Any]], csv_path: str
+
+Function: mark_uncertain_pages
+Parameters: presence_rows: List[Dict[str, Any]], threshold: float = 0.6
+
+Function: detect_keyword_bboxes_from_image
+Parameters: image_path_or_pil: Any, keywords: Optional[List[str]] = None
+
+Function: preprocess_and_match_pipeline
+Parameters: pdf_path: str,
+                                  ocr_results: List[Dict[str, Any]],
+                                  class_list_csv: str,
+                                  output_dir: str,
+                                  confidence_threshold: float = 0.6,
+                                  min_match_score: float = 0.80
+
+Function: fuzzy_match_name_and_id_students
+Parameters: extracted: List[Dict[str, Any]],
+                                     class_list: List[Dict[str, str]],
+                                     threshold: float = 0.85,
+                                     name_weight: float = 0.5
+
+Function: find_best_match
+Parameters: student_answer: str, expected_answers: List[str], threshold: float = 0.7, use_gpt_fallback: bool = False
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\versioning.py
+----------------------------------------
+Function: __init__
+Parameters: self
+
+Function: create_version
+Parameters: self, data
+
+Function: get_latest_version
+Parameters: self
+
+Function: rollback
+Parameters: self, version_hash
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\__init__.py
+----------------------------------------
+No functions found.
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\bias_detector.py
+----------------------------------------
+Function: detect_bias
+Parameters: grading_data
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\extract_fields.py
+----------------------------------------
+Function: extract_field
+Parameters: image: Image.Image, bbox: Tuple[int, int, int, int]
+
+Function: extract_all_fields
+Parameters: img: Image.Image
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\feedback_generator.py
+----------------------------------------
+Function: generate_feedback
+Parameters: question: str, student_answer: str, correct_answer: str
+
+Function: generate_feedback_batch
+Parameters: qa_list
+
+Function: save_feedback
+Parameters: test_id: str, student_id: str, feedback_data
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\field_cleaning.py
+----------------------------------------
+Function: clean_student_name
+Parameters: text: str
+
+Function: clean_student_id
+Parameters: text: str
+
+Function: clean_subject
+Parameters: text: str
+
+Function: clean_class
+Parameters: text: str
+
+Function: clean_date
+Parameters: text: str
+
+Function: clean_student_name
+Parameters: text: str
+
+Function: clean_student_id
+Parameters: text: str
+
+Function: clean_subject
+Parameters: text: str
+
+Function: clean_class
+Parameters: text: str
+
+Function: clean_date
+Parameters: text: str
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\frontpage_extractor.py
+----------------------------------------
+Function: clean_name
+Parameters: text: str
+
+Function: clean_id
+Parameters: text: str
+
+Function: clean_subject
+Parameters: text: str
+
+Function: clean_class
+Parameters: text: str
+
+Function: clean_date
+Parameters: text: str
+
+Function: extract_field
+Parameters: img: Image.Image, box: Tuple[int, int, int, int]
+
+Function: extract_front_page_clean
+Parameters: img: Image.Image
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\gpt_explainer.py
+----------------------------------------
+Function: generate_explanation
+Parameters: answer_text: str, rubric_json: str
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\gpt_utils.py
+----------------------------------------
+Function: call_gpt
+Parameters: 
+    prompt: str,
+    model: str = DEFAULT_MODEL,
+    temperature: float = 0.7,
+    max_tokens: int = MAX_TOKENS,
+
+
+Function: generate_feedback
+Parameters: 
+    question: str,
+    student_answer: str,
+    correct_answer: str,
+    model: str = DEFAULT_MODEL,
+
+
+Function: summarize_text
+Parameters: text: str, model: str = DEFAULT_MODEL
+
+Function: explain_answer
+Parameters: 
+    question: str,
+    correct_answer: str,
+    model: str = DEFAULT_MODEL,
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\grading.py
+----------------------------------------
+Function: grade_question
+Parameters: question: Dict[str, Any]
+
+Function: generate_feedback
+Parameters: question_scores: List[Dict[str, Any]]
+
+Function: mark_submission
+Parameters: file_path: str, guide: Dict[str, Any]
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\hybrid_ocr.py
+----------------------------------------
+Function: _cache_get
+Parameters: key: str
+
+Function: _cache_set
+Parameters: key: str, value: Dict[str, Any]
+
+Function: _detect_flags
+Parameters: pil: Image.Image
+
+Function: _compute_weights
+Parameters: flags: Dict[str, Any]
+
+Function: _token_level_consensus
+Parameters: candidates: Dict[str, str], weights: Dict[str, float]
+
+Function: _run_engines
+Parameters: img: Image.Image, use_tesseract: bool = True, use_easyocr: bool = True
+
+Function: extract_ids
+Parameters: text: str
+
+Function: _norm
+Parameters: s: str
+
+Function: extract_marks
+Parameters: text: str
+
+Function: hybrid_ocr
+Parameters: 
+    image: Union[str, Path, Image.Image, bytes, np.ndarray],
+    prefer_preprocessed: bool = True,
+    use_tesseract: bool = True,
+    use_easyocr: bool = True,
+    crop_fields: Optional[Dict[str, Tuple[float, float, float, float]]] = None,
+    enable_sr: bool = False,
+    cache: bool = True,
+
+
+Function: extract_field
+Parameters: 
+    image: Union[str, Path, Image.Image, bytes, np.ndarray],
+    bbox_pct: Tuple[float, float, float, float],
+    **ocr_kwargs,
+
+
+Function: extract_fields
+Parameters: 
+    image: Union[str, Path, Image.Image, bytes, np.ndarray],
+    crop_fields: Dict[str, Tuple[float, float, float, float]],
+    **ocr_kwargs,
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\marking_adapter.py
+----------------------------------------
+Function: start_ai_marking
+Parameters: test_id: int, student_id: str = None
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\marking_pipeline.py
+----------------------------------------
+Function: fetch_expected_text_from_guide
+Parameters: test_id: int
+
+Function: compute_similarity
+Parameters: text1: str, text2: str
+
+Function: update_marked_submission
+Parameters: 
+    submission_id: int, score: float, feedback: str, marked_file_path: str
+
+
+Function: mark_submission
+Parameters: 
+    file_path: Union[str, Any],
+    test_id: int,
+    student_id: Union[str, int],
+    threshold: float = 0.75,
+
+
+Function: mark_submission_async
+Parameters: submission_id: int
+
+Function: mark_batch_submissions
+Parameters: submissions: List[StudentSubmission]
+
+Function: mark_all_for_test
+Parameters: test_id: int
+
+Function: mark_single_submission
+Parameters: submission: StudentSubmission
+
+Function: mark_all_submissions_in_folder
+Parameters: test_id: int
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\ocr_engine.py
+----------------------------------------
+Function: load_image
+Parameters: input_img: Union[str, Path, Image.Image, bytes]
+
+Function: safe_ocr_text
+Parameters: v
+
+Function: normalize_text
+Parameters: text: str
+
+Function: load_qwen_pipeline
+Parameters: 
+
+Function: ocr_qwen
+Parameters: image: Image.Image
+
+Function: load_trocr_pipeline
+Parameters: 
+
+Function: ocr_trocr
+Parameters: image: Image.Image
+
+Function: ocr_tesseract
+Parameters: image: Image.Image
+
+Function: load_easyocr
+Parameters: 
+
+Function: ocr_easyocr
+Parameters: image: Image.Image
+
+Function: load_paddle
+Parameters: 
+
+Function: ocr_paddle
+Parameters: image: Image.Image
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\ocr_preprocess.py
+----------------------------------------
+Function: ensure_rgb
+Parameters: image: Union[str, Path, Image.Image, bytes, bytearray, np.ndarray]
+
+Function: deskew_cv2
+Parameters: pil_img: Image.Image
+
+Function: adaptive_binarize
+Parameters: pil_img: Image.Image
+
+Function: enhance_for_ocr
+Parameters: 
+    pil_img: Image.Image,
+    denoise_strength: int = 8,
+    use_superres: bool = False,
+    superres_model: callable = None
+
+
+Function: crop_region_by_pct
+Parameters: 
+    pil_img: Image.Image,
+    box_pct: Tuple[float, float, float, float]
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\ai\preprocess_image.py
+----------------------------------------
+Function: simple_to_pil
+Parameters: img: Union[np.ndarray, Image.Image]
+
+Function: preprocess_image
+Parameters: 
+    pil_img: Image.Image,
+    strong: bool = False,
+    superres: Callable[[np.ndarray], np.ndarray] = None
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\export_service.py
+----------------------------------------
+Function: export_submissions_to_csv
+Parameters: 
+        submissions: List[Union[Dict[str, Any], object]],
+        fieldnames: Optional[List[str]] = None,
+    
+
+Function: export_submissions_to_pdf
+Parameters: 
+        submissions: List[Union[Dict[str, Any], object]], title: str = "Submissions Report"
+    
+
+Function: collect_artifacts
+Parameters: test_id: str, student_id: str
+
+Function: export_student_zip
+Parameters: 
+        test_id: str, student_id: str, destination_folder: str
+    
+
+Function: save_export
+Parameters: file_bytes: bytes, filename: str, folder_path: str
+
+Function: export_submissions_to_csv
+Parameters: 
+    submissions: List[Union[Dict[str, Any], object]], fieldnames: Optional[List[str]] = None
+
+
+Function: export_submissions_to_pdf
+Parameters: 
+    submissions: List[Union[Dict[str, Any], object]], title: str = "Submissions Report"
+
+
+Function: export_student_zip
+Parameters: 
+    test_id: str, student_id: str, destination_folder: str
+
+
+Function: export_override_csv
+Parameters: overrides: List[Dict[str, Any]], output_path: str
+
+Function: export_grading_results
+Parameters: test_id: Any
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\feedback_service.py
+----------------------------------------
+Function: save_feedback
+Parameters: *args, **kwargs
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\file_manager.py
+----------------------------------------
+Function: get_upload_root
+Parameters: 
+
+Function: allowed_file
+Parameters: filename: str
+
+Function: generate_unique_filename
+Parameters: filename: str
+
+Function: save_uploaded_file
+Parameters: 
+    file_storage,
+    file_type: str,
+    test_id: int,
+    student_id: Optional[str] = None
+
+
+Function: get_file_url
+Parameters: relative_path: str
+
+Function: save_and_parse_class_list
+Parameters: file_storage, test_id: int
+
+Function: generate_presence_csv
+Parameters: 
+    matched: List[Dict[str, str]],
+    unmatched: List[Dict[str, str]],
+    test_id: int,
+
+
+Function: split_pdf_by_student
+Parameters: 
+    combined_pdf_path: str,
+    test_id: int,
+    class_list: Optional[List[Dict[str, str]]] = None
+
+
+Function: zip_student_scripts
+Parameters: student_scripts: List[Dict[str, str]], output_zip: str
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\grading_service.py
+----------------------------------------
+Function: preprocess_combined_pdf
+Parameters: 
+        self,
+        test_id: int,
+        combined_pdf_path: Union[str, Path],
+        class_list: Optional[List[Dict[str, Any]]] = None,
+    
+
+Function: run_ai_marking
+Parameters: self, submission: Submission
+
+Function: grade_script
+Parameters: self, submission_id: int
+
+Function: batch_grade_scripts
+Parameters: self, submission_ids: List[int]
+
+Function: trigger_manual_review
+Parameters: self, submission_id: int
+
+Function: generate_review_package
+Parameters: self, test_id: int
+
+Function: grade_script
+Parameters: submission_id: int
+
+Function: batch_grade_scripts
+Parameters: submission_ids: List[int]
+
+Function: preprocess_combined_pdf
+Parameters: 
+    test_id: int,
+    combined_pdf_path: Union[str, Path],
+    class_list: Optional[List[Dict[str, Any]]] = None
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\marksheet_export_service.py
+----------------------------------------
+Function: __init__
+Parameters: self, base_export_dir: Path = Path("uploads/final_exports"
+
+Function: export_student_results
+Parameters: 
+        self,
+        test_id: str,
+        student_id: str,
+        marks_data: Dict[str, Any],
+        feedback_data: Dict[str, Any],
+        annotations: Optional[List[Dict[str, Any]]] = None,
+    
+
+Function: _export_csv
+Parameters: self, csv_path: Path, marks_data: Dict[str, Any]
+
+Function: _export_json
+Parameters: self, json_path: Path, data: Dict[str, Any]
+
+Function: _export_pdf
+Parameters: 
+        self,
+        pdf_path: Path,
+        test_id: str,
+        student_id: str,
+        marks_data: Dict[str, Any],
+        feedback_data: Any,
+    
+
+Function: export_student_results
+Parameters: 
+    test_id: str,
+    student_id: str,
+    marks_data: dict,
+    feedback_data: dict,
+    annotations: Optional[list] = None,
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\math_ocr.py
+----------------------------------------
+Function: extract_formula
+Parameters: text: str
+
+Function: latex_from_mathpix
+Parameters: image
+
+Function: parse_sympy
+Parameters: expr_str: str
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\ocr_frontpage.py
+----------------------------------------
+Function: force_string
+Parameters: value: Any
+
+Function: quick_qr_presence
+Parameters: img: Union[str, Path, Image.Image, np.ndarray]
+
+Function: is_front_page
+Parameters: image: Image.Image
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\ocr_frontpage_enhanced.py
+----------------------------------------
+Function: run_ocr_with_fallbacks
+Parameters: image: Image.Image, primary: str = "qwen"
+
+Function: extract_front_page_info_enhanced
+Parameters: 
+    input_data: Union[str, Path, Image.Image],
+    engine: str = "qwen",
+    use_superres: bool = False,
+    superres_model: Callable[[Image.Image], Image.Image] = None,
+    crop_fields: Dict[str, tuple] = None,
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\ocr_helpers.py
+----------------------------------------
+Function: parse_name_id_from_lines
+Parameters: lines: List[str]
+
+Function: extract_name_id_from_image
+Parameters: 
+    image_input: Union[Image.Image, str, Path]
+
+
+Function: detect_front_page
+Parameters: image: Image.Image
+
+Function: finalize_review_package
+Parameters: 
+    fuzzy_results: dict,
+    base_dir: str,
+    extracted_dir: str,
+
+
+Function: finalize_review_package_task
+Parameters: 
+    base_dir: str,
+    extracted_dir: str,
+    ocr_output: dict,
+    test_id: int,
+    class_list_path: str,
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\ocr_pipeline.py
+----------------------------------------
+Function: pdf_to_images
+Parameters: pdf_path: Union[str, Path], dpi: int = 300
+
+Function: pdf_bytes_to_images
+Parameters: pdf_bytes: bytes
+
+Function: ocr_page
+Parameters: 
+    image: Image.Image,
+    engine: str = "qwen",
+    preprocess: bool = True
+
+
+Function: detect_student_ranges
+Parameters: 
+    images: List[Image.Image],
+    engine: str = "qwen"
+
+
+Function: split_pdf_by_ranges
+Parameters: 
+    pdf_path: Union[str, Path],
+    ranges: List[Dict[str, int]],
+    output_dir: Union[str, Path]
+
+
+Function: run_student_script_ocr_pipeline
+Parameters: 
+    pdf_path: Union[str, Path],
+    engine: str = "qwen",
+    output_dir: Optional[Union[str, Path]] = None
+
+
+Function: save_student_pdfs_from_pdf
+Parameters: 
+    pdf_path: Union[str, Path],
+    output_dir: Union[str, Path]
+
+
+Function: extract_text_from_image
+Parameters: 
+    image_input: Union[Image.Image, str, Path, bytes],
+    engine: str = "qwen"
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\ocr_utils.py
+----------------------------------------
+Function: ensure_rgb
+Parameters: img: Image.Image
+
+Function: load_image
+Parameters: img_input: Union[str, Path, Image.Image, bytes, np.ndarray]
+
+Function: crop_region
+Parameters: img: Image.Image, box: tuple
+
+Function: preprocess_for_ocr
+Parameters: 
+    img: Image.Image,
+    grayscale: bool = True,
+    denoise: bool = True,
+    threshold: bool = False
+
+
+Function: upscale_image
+Parameters: img: Image.Image, factor: int = 2
+
+Function: generate_review_zip
+Parameters: 
+    per_student_files: List[Dict],
+    presence_rows: List[Dict],
+    zip_path: Union[str, Path],
+    extra_files: Optional[List[str]] = None
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\overlay_service.py
+----------------------------------------
+Function: add_overlay
+Parameters: image, overlay_type="tick"
+
+Function: overlay_with_feedback
+Parameters: submission_id, overlay_type="tick"
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\pdf_service.py
+----------------------------------------
+Function: generate_pdf
+Parameters: *args, **kwargs
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\report_service.py
+----------------------------------------
+Function: generate_report
+Parameters: *args, **kwargs
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\review_service.py
+----------------------------------------
+Function: _commit_session
+Parameters: 
+
+Function: log_manual_override
+Parameters: 
+    reviewer_id: int,
+    student_id: Optional[str] = None,
+    test_id: Optional[int] = None,
+    ocr_submission_id: Optional[int] = None,
+    original_name: Optional[str] = None,
+    corrected_name: Optional[str] = None,
+    original_id: Optional[str] = None,
+    corrected_id: Optional[str] = None,
+    confidence: Optional[float] = None,
+    comment: Optional[str] = None,
+
+
+Function: get_review_history
+Parameters: student_id: str
+
+Function: get_latest_override
+Parameters: student_id: str, reviewer_id: Optional[int] = None
+
+Function: process_teacher_review
+Parameters: 
+    reviewer_id: int,
+    student_id: Optional[str] = None,
+    test_id: Optional[int] = None,
+    ocr_submission_id: Optional[int] = None,
+    original_name: Optional[str] = None,
+    corrected_name: Optional[str] = None,
+    original_id: Optional[str] = None,
+    corrected_id: Optional[str] = None,
+    confidence: Optional[float] = None,
+    comment: Optional[str] = None,
+
+
+Function: override_diff
+Parameters: old_data: Dict[str, Any], new_data: Dict[str, Any]
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\student_preprocessing.py
+----------------------------------------
+Function: sanitize_filename
+Parameters: name: str
+
+Function: extract_student_id_from_page
+Parameters: page_image
+
+Function: preprocess_student_submissions
+Parameters: 
+    combined_pdf_path: str,
+    test_id: int,
+    class_list: List[Dict[str, Any]]
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\test_creation_service.py
+----------------------------------------
+Function: create_new_test_record
+Parameters: 
+    title, subject, exam_date, grade_level, description, teacher_id
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\analytics_service.py
+----------------------------------------
+Function: compute_success_rates
+Parameters: results: List[Dict]
+
+Function: compute_average_score
+Parameters: results: List[Dict]
+
+Function: aggregate_feedback
+Parameters: results: List[Dict]
+
+Function: compute_grading_distribution
+Parameters: results: List[Dict], bins: Optional[List[int]] = None
+
+Function: average_manual_review_time
+Parameters: 
+
+Function: export_manual_corrections
+Parameters: csv_filepath: str = "manual_corrections.csv"
+
+Function: generate_presence_table
+Parameters: extracted_scripts: List[ExtractedStudentScript], class_list: List[Dict[str, str]]
+
+Function: rename_student_pdfs
+Parameters: extracted_scripts: List[ExtractedStudentScript], upload_dir: str
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\annotation_tools.py
+----------------------------------------
+Function: create_pdf_report
+Parameters: 
+    output_path: str, title: str = "Report", content: str = ""
+
+
+Function: annotate_pdf_with_text
+Parameters: 
+    input_pdf_path: str,
+    output_pdf_path: str,
+    annotations: List[dict],
+
+
+Function: annotate_image_with_text
+Parameters: 
+    input_image_path: str,
+    output_image_path: str,
+    annotations: List[dict],
+    keywords: Optional[List[str]] = None,
+    confidence: Optional[float] = None,
+    threshold: float = 0.7,
+
+
+Function: split_and_annotate_student_pdf
+Parameters: 
+    input_pdf_path: str,
+    output_dir: str,
+    student_page_ranges: dict,
+    annotations_per_student: Optional[dict] = None,
+    keywords_per_student: Optional[dict] = None,
+    confidence_per_student: Optional[dict] = None,
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\attendance_service.py
+----------------------------------------
+Function: generate_presence_csv
+Parameters: 
+    matched: List[Dict[str, str]],
+    unmatched: List[Dict[str, str]],
+    test_id: str
+
+
+Function: update_attendance
+Parameters: 
+    class_list: List[Dict[str, str]],
+    detected_ids: List[str]
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\services\bulk_upload_service.py
+----------------------------------------
+Function: handle_bulk_upload
+Parameters: 
+    combined_pdf_path: Union[str, Path],
+    test_id: int,
+    guide_id: int,
+    class_list: Optional[List[Dict[str, Any]]] = None,
+    app=None
+
+
+Function: save_and_mark_batch
+Parameters: 
+    files: List[Any],
+    test_id: int,
+    guide_id: int
+
+
+Function: store_attendance_records
+Parameters: test_id: int, class_list: List[Dict], present_ids: Set[str]
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\tasks\matching_tasks.py
+----------------------------------------
+Function: fuzzy_match_class_list
+Parameters: self, ocr_output: dict, test_id: int, class_list_path: str
+
+Function: _run_matching_task
+Parameters: self, ocr_output: dict, test_id: int, class_list_path: str
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\tasks\ocr_tasks.py
+----------------------------------------
+Function: run_student_script_ocr_pipeline
+Parameters: 
+    self,
+    test_id: int,
+    pdf_input: str,
+    class_list_path: str = None
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\tasks\review_tasks.py
+----------------------------------------
+Function: generate_review_zip_task
+Parameters: self, match_output: dict, test_id: int
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\tasks\tasks_control.py
+----------------------------------------
+Function: launch_ocr_pipeline
+Parameters: test_id: int, scripts_pdf_path: str, class_list_path: str
+
+Function: launch_student_ocr_only
+Parameters: test_id: int, scripts_pdf_path: str
+
+Function: launch_grading_pipeline
+Parameters: test_id: int
+
+Function: start_full_ocr
+Parameters: 
+
+Function: start_ocr_only
+Parameters: 
+
+Function: start_grading
+Parameters: 
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\tasks\grade_tasks.py
+----------------------------------------
+Function: async_mark_submission
+Parameters: 
+    file_path: str,
+    guide_id: int,
+    student_id: int,
+    test_id: int,
+    threshold: float = 0.75,
+
+
+Function: _run_mark_submission
+Parameters: file_path, guide_id, student_id, test_id, threshold
+
+Function: async_grade_all_students
+Parameters: self, test_id: int
+
+Function: _run_grade_task
+Parameters: self, test_id, TaskControl, Test, grade_student_script
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\audit_logger.py
+----------------------------------------
+Function: log_override_change
+Parameters: student_id, question_number, old_score, new_score
+
+Function: log_manual_edit
+Parameters: student_id, field_name, old_value, new_value
+
+Function: version_control_save
+Parameters: entity, before_state, after_state
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\compress_image.py
+----------------------------------------
+Function: compress_image
+Parameters: input_path, output_path, max_size_kb=4000
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\csv_helpers.py
+----------------------------------------
+Function: read_class_list
+Parameters: file_path: Path
+
+Function: fuzzy_match_student
+Parameters: 
+    ocr_id: str, class_list: List[Dict[str, Any]], threshold: int = 80
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\export_helpers.py
+----------------------------------------
+Function: export_marks_to_pdf
+Parameters: student_data: List[Dict], output_path: str
+
+Function: zip_student_outputs
+Parameters: student_pdfs: List[str], attendance_csv: str, output_zip: str
+
+Function: export_attendance
+Parameters: class_list_file: str, matched_students: List[Dict], unmatched_students: List[Dict], output_csv: str
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\file_helpers.py
+----------------------------------------
+Function: get_upload_root
+Parameters: 
+
+Function: allowed_file
+Parameters: filename: str
+
+Function: generate_unique_filename
+Parameters: filename: str
+
+Function: save_file
+Parameters: 
+    file_storage,
+    file_type: str,
+    test_id: Union[str, int],
+    student_id: Optional[Union[str, int]] = None,
+    teacher_id: Optional[Union[str, int]] = None,
+
+
+Function: get_uploaded_file_path
+Parameters: relative_path: str
+
+Function: save_and_parse_class_list
+Parameters: file_storage, test_id: Union[str, int]
+
+Function: pdf_to_images_np
+Parameters: pdf_input: Union[str, Path, bytes], dpi: int = 200
+
+Function: save_pdf_page_as_image
+Parameters: 
+    pdf_path: Union[str, Path],
+    page_number: int,
+    output_path: Union[str, Path],
+    dpi: int = 200,
+    image_format: str = "PNG",
+
+
+Function: split_pdf_by_page_ranges
+Parameters: 
+    pdf_path: Union[str, Path],
+    output_dir: Union[str, Path],
+    ranges: List[Tuple[int, int]],
+
+
+Function: create_test_directory_structure
+Parameters: test_id: Union[str, int]
+
+Function: get_dir
+Parameters: test_id: Union[str, int], *subdirs: str
+
+Function: get_exports_dir
+Parameters: test_id: Union[str, int]
+
+Function: delete_test_folder
+Parameters: test_id: Union[str, int]
+
+Function: zip_test_directory
+Parameters: test_id: Union[str, int]
+
+Function: get_student_script_pdf_path
+Parameters: test_id: Union[str, int], student_id: Union[str, int]
+
+Function: get_image_path_for_page
+Parameters: test_id: Union[str, int], student_id: Union[str, int], page_num: int
+
+Function: get_extracted_dir
+Parameters: combined_pdf_path: str
+
+Function: get_submission_dir
+Parameters: test_id: str, student_id: str
+
+Function: get_uploaded_tests
+Parameters: teacher_id: int
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\file_io.py
+----------------------------------------
+Function: allowed_file
+Parameters: filename: str
+
+Function: ensure_folder_exists
+Parameters: folder_path: Union[Path, str]
+
+Function: ensure_student_dirs
+Parameters: test_id: int
+
+Function: save_file
+Parameters: 
+    file_storage,
+    subfolder: str,
+    test_id: Union[str, int],
+    student_id: Union[str, int, None] = None,
+
+
+Function: create_test_directories
+Parameters: test_id: Union[str, int]
+
+Function: is_released
+Parameters: test_id: Union[str, int]
+
+Function: delete_file_if_exists
+Parameters: filepath: Union[Path, str]
+
+Function: delete_files
+Parameters: file_paths: List[Union[Path, str]]
+
+Function: move_files
+Parameters: 
+    file_paths: List[Union[Path, str]], target_folder: Union[Path, str]
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\file_ops.py
+----------------------------------------
+Function: split_pdf_by_page_ranges
+Parameters: 
+    pdf_path: str, page_ranges: List[Tuple[int, int]], output_dir: str
+
+
+Function: duplicate_manifest_for_reference
+Parameters: test_id: int, upload_root: str
+
+Function: update_manifest
+Parameters: test_id: int, student_id: str, pages_uploaded: int, upload_root: str
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\history_logger.py
+----------------------------------------
+Function: log_ocr_result
+Parameters: 
+    test_id: int, student_id: str, page_num: int, ocr_name: str, confidence: float
+
+
+Function: log_manual_override
+Parameters: action: str, student_id: str, override_details: dict
+
+Function: log_override_change
+Parameters: 
+    user_id: str,
+    student_id: str,
+    field: str,
+    old_value: str,
+    new_value: str,
+    timestamp: datetime = None,
+
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\image_helpers.py
+----------------------------------------
+Function: highlight_keywords
+Parameters: image: np.ndarray, keywords: List[str]
+
+Function: annotate_confidence
+Parameters: image: np.ndarray, confidence: float, threshold: float = 0.7
+
+Function: merge_images_vertically
+Parameters: image_paths: List[str], subfolder: str = "images"
+
+Function: save_dynamic_image
+Parameters: img: Image.Image, subfolder: str = "images"
+
+Function: save_images_as_pdf
+Parameters: images: List[np.ndarray], pdf_path: Union[str, Path]
+
+Function: draw_marks_on_script
+Parameters: image: np.ndarray, marks: list
+
+Function: save_overlay_image
+Parameters: image: Union[np.ndarray, Image.Image], output_path: Union[str, Path]
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\overlay_utils.py
+----------------------------------------
+Function: add_overlay
+Parameters: 
+    image: np.ndarray,
+    overlay_type: str,
+    position: tuple = (0, 0
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\pdf_helpers.py
+----------------------------------------
+Function: pdf_to_images
+Parameters: pdf_input: Union[str, Path, bytes, io.BytesIO], dpi: int = 200
+
+Function: save_pdf_page_as_image
+Parameters: 
+    pdf_path: Union[str, Path],
+    page_number: int,
+    output_path: Union[str, Path],
+    dpi: int = 200,
+    image_format: str = "PNG",
+
+
+Function: get_pdf_thumbnail
+Parameters: pdf_path: Union[str, Path], dpi: int = 100
+
+Function: split_pdf_by_page_ranges
+Parameters: 
+    pdf_path: Union[str, Path],
+    output_dir: Union[str, Path],
+    ranges: List[Tuple[int, int]]
+
+
+Function: save_images_as_pdf
+Parameters: images: List[np.ndarray], pdf_path: Union[str, Path]
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\permissions.py
+----------------------------------------
+Function: teacher_required
+Parameters: f
+
+Function: decorated_function
+Parameters: *args, **kwargs
+
+Function: admin_required
+Parameters: f
+
+Function: decorated_function
+Parameters: *args, **kwargs
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\text_cleaner.py
+----------------------------------------
+Function: clean_ocr_text
+Parameters: text: str
+
+Function: clean_text
+Parameters: text: str
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\utils.py
+----------------------------------------
+Function: check_role_access
+Parameters: required_role: str
+
+Function: check_teacher_access
+Parameters: 
+
+Function: check_student_access
+Parameters: 
+
+Function: is_pdf
+Parameters: file
+
+Function: allowed_file
+Parameters: filename: str
+
+Function: safe_remove
+Parameters: filepath: str
+
+Function: unique_filename
+Parameters: base_dir: str, filename: str
+
+Function: save_file
+Parameters: 
+    file,
+    subfolder: str,
+    test_id: Optional[int] = None,
+    student_id: Optional[int] = None,
+
+
+Function: resolve_upload_folder
+Parameters: subfolder: str, test_id: Optional[int], student_id: Optional[int]
+
+Function: create_test_folders
+Parameters: test_id: int, student_ids: Optional[list[int]] = None
+
+Function: subject_correct
+Parameters: text: str, subject: str
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\analytics_helpers.py
+----------------------------------------
+Function: generate_mock_score_distribution
+Parameters: num_students=50
+
+Function: get_common_mistakes
+Parameters: 
+
+Function: rubric_difficulty_scores
+Parameters: 
+
+Function: generate_pdf_report
+Parameters: output_path="generated_report.pdf"
+
+
+
+========================================
+FILE: C:\Users\ALEX\Desktop\Smartscripts\smartscripts\utils\attendance_helpers.py
+----------------------------------------
+Function: process_bulk_attendance_overrides
+Parameters: 
+    test_id: int, entries: List[Dict[str, Any]], user_id: int
+
+
+Function: generate_presence_csv
+Parameters: 
+    present: List[Dict[str, Any]],
+    absent: List[Dict[str, Any]],
+    test_id: int,
+    output_dir: Path
+
+
+Function: generate_review_zip
+Parameters: 
+    per_student_files: List[Dict[str, Any]],
+    presence_rows: List[Dict[str, Any]],
+    zip_path: str
+
+
+
+

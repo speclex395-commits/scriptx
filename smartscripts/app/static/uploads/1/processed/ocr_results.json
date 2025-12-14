@@ -1,0 +1,22 @@
+{
+  "pdf": "C:\\Users\\ALEX\\Desktop\\Smartscripts\\smartscripts\\app\\static\\uploads\\1\\combined_scripts\\07a67b54107141338ed3beaaf148861d_submission_1.pdf",
+  "total_pages": 3,
+  "students_detected": 1,
+  "ranges": [
+    {
+      "start": 0,
+      "end": 2
+    }
+  ],
+  "students": [
+    {
+      "student_index": 1,
+      "start_page": 0,
+      "end_page": 2,
+      "student_id": "",
+      "student_name": "",
+      "front_page_ocr_meta": "{\"fields\": {\"student_name\": {\"text\": \"\", \"raw\": \"\", \"engine\": \"ocr_trocr\", \"confidence\": 0.0}, \"student_id\": {\"text\": \"\", \"raw\": \"\", \"engine\": \"ensemble\", \"confidence\": 0.0}}}",
+      "front_page_ocr_engine": "{\"name_engine\": \"ocr_trocr\", \"id_engine\": \"ensemble\"}"
+    }
+  ]
+}
